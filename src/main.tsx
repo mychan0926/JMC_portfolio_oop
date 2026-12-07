@@ -3,9 +3,17 @@ import { createRoot } from 'react-dom/client'
 import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from './components/ui/liquid-glass-navbar'
 import { milestones, profileLinks, projects } from './data'
 import { Project } from './model/Project'
+import { ProjectList } from './model/ProjectList'
 import './styles.css'
 
-const projectItems = projects.map(info => new Project(info))
+const projectList = new ProjectList()
+for (const info of projects) {
+  try {
+    projectList.add(new Project(info))
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 const mapRooms = new Set([7, 8, 15, 16, 17, 22, 23, 24, 30, 31, 37])
 
@@ -100,7 +108,7 @@ function App() {
             <h2 id="work-title">프로젝트</h2>
           </div>
           <div className="project-list">
-            {projectItems.map((project) => (
+            {projectList.getAll().map((project) => (
               <article className="project" id={project.id} key={project.id}>
                 <div className="project-copy">
                   <p className="eyebrow">{project.label()}</p>
