@@ -2,7 +2,10 @@ import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from './components/ui/liquid-glass-navbar'
 import { milestones, profileLinks, projects } from './data'
+import { Project } from './model/Project'
 import './styles.css'
+
+const projectItems = projects.map(info => new Project(info))
 
 const mapRooms = new Set([7, 8, 15, 16, 17, 22, 23, 24, 30, 31, 37])
 
@@ -97,14 +100,14 @@ function App() {
             <h2 id="work-title">프로젝트</h2>
           </div>
           <div className="project-list">
-            {projects.map((project) => (
+            {projectItems.map((project) => (
               <article className="project" id={project.id} key={project.id}>
                 <div className="project-copy">
-                  <p className="eyebrow">{project.year} · {project.genre}</p>
+                  <p className="eyebrow">{project.label()}</p>
                   <h3>{project.title}</h3>
                   <p className="project-description">{project.description}</p>
                   <ul className="tags" aria-label="주요 학습 내용">
-                    {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+                    {project.getTags().map((tech) => <li key={tech}>{tech}</li>)}
                   </ul>
                   {project.id === 'roguelike' && (
                     <figure className="map-study">
@@ -122,13 +125,13 @@ function App() {
                 </div>
                   <div className="video-block" id={project.id + '-demo'}>
                     <div className="video-frame">
-                      <iframe src={'https://www.youtube-nocookie.com/embed/' + project.videos[0].id} title={project.title + ' 데모 영상'} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                      <iframe src={'https://www.youtube-nocookie.com/embed/' + project.firstVideo().id} title={project.title + ' 데모 영상'} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
                     </div>
                     <div className="video-links">
-                      {project.videos.map((video, index) => (
+                      {project.getVideos().map((video, index, videos) => (
                         <a className="link-icon" key={video.id} href={'https://www.youtube.com/watch?v=' + video.id} target="_blank" rel="noreferrer" aria-label={project.title + ' ' + video.label + ' (YouTube)'} title={video.label + ' (YouTube)'}>
                           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                          {project.videos.length > 1 && <span aria-hidden="true">{index + 1}</span>}
+                          {videos.length > 1 && <span aria-hidden="true">{index + 1}</span>}
                         </a>
                       ))}
                     </div>

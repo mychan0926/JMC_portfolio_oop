@@ -1,3 +1,5 @@
+import type { ProjectInfo } from './model/Project'
+
 export const github = 'https://github.com/mychan0926'
 export const blog = 'https://gameplace.tistory.com/'
 
@@ -8,14 +10,14 @@ export const profileLinks = [
   { label: 'Solved.ac', href: 'https://solved.ac/profile/mychan0926', path: 'm12 3 8 4v10l-8 4-8-4V7Zm-4 9 3 3 5-6' },
 ]
 
-export const projects = [
+export const projects: ProjectInfo[] = [
   {
     id: 'roguelike',
     title: '2D 정통 로그라이크',
     year: 2026,
     genre: 'Roguelike',
     description: '시드 기반 맵 생성과 저장 기능을 실험한 2D 게임.',
-    stack: ['맵 생성', '시드 시스템', '저장'],
+    tags: ['맵 생성', '시드 시스템', '저장'],
     videos: [{ label: '맵 생성 데모', id: 'XqVjtWEf6fI' }, { label: '데모 2', id: 'AI7QxedrC34' }, { label: '데모 3', id: '_LQ8qrrYA_8' }, { label: '데모 4', id: '32U4kwS4WLM' }],
   },
   {
@@ -24,7 +26,7 @@ export const projects = [
     year: 2026,
     genre: 'First-person shooter',
     description: '3D와 애니메이션을 적용한 슈터 프로토타입.',
-    stack: ['3D', '애니메이션', '1인칭'],
+    tags: ['3D', '애니메이션', '1인칭'],
     videos: [{ label: '최종 결과물', id: 'pXuUgRJ-Kd0' }, { label: '중간 결과물', id: '73SCwmoy2EQ' }],
   },
   {
@@ -33,7 +35,7 @@ export const projects = [
     year: 2026,
     genre: 'Survival action',
     description: 'Unity로 구현한 서바이벌 액션 프로토타입.',
-    stack: ['Unity', '프로토타입'],
+    tags: ['Unity', '프로토타입'],
     videos: [{ label: '플레이 영상', id: 'v-_alUuY4QU' }],
   },
   {
@@ -42,7 +44,7 @@ export const projects = [
     year: 2025,
     genre: 'Puzzle',
     description: 'GDG on Campus HUFS Unity 스터디 프로젝트.',
-    stack: ['Unity', '스터디'],
+    tags: ['Unity', '스터디'],
     videos: [{ label: '플레이 영상', id: 'Z1epywKMp6c' }],
   },
 ]
