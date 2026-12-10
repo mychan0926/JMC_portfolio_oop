@@ -206,3 +206,16 @@ h3 { margin: .3rem 0 .5rem; font-size: 1.45rem; font-weight: 700; letter-spacing
 @media (prefers-reduced-transparency: reduce) {
   .site-header .shell, .project, .stack { background: #fffdf6; backdrop-filter: none; }
 }
+
+.project-filter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1.2rem; }
+.filter-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.filter-tags button, .empty-message button {
+  padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--glass-fill); color: var(--muted); font-size: .875rem; cursor: pointer;
+}
+.filter-tags button:hover, .empty-message button:hover { border-color: #7e8c78; }
+.filter-tags button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.project-filter label { color: var(--muted); font-size: .875rem; }
+.project-filter select { margin-left: .4rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--glass-fill); color: inherit; }
+.filter-count { margin: .8rem 0 0; color: var(--muted); font-size: .875rem; }
+.empty-message { display: flex; align-items: center; gap: .8rem; padding-block: 2rem; color: var(--muted); }

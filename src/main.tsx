@@ -4,6 +4,7 @@ import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from './components/ui/l
 import { milestones, profileLinks, projects } from './data'
 import { Project } from './model/Project'
 import { ProjectList } from './model/ProjectList'
+import { ProjectFilter } from './model/ProjectFilter'
 import './styles.css'
 
 const projectList = new ProjectList()
@@ -33,6 +34,8 @@ const navItems: LiquidNavItem[] = sections.map(([id, label], index) => ({
 
 function App() {
   const [active, setActive] = useState<string>('intro')
+  const [filter, setFilter] = useState(new ProjectFilter())
+  const shownProjects = filter.apply(projectList)
 
   useEffect(() => {
     const update = () => {
@@ -106,9 +109,32 @@ function App() {
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="section-heading">
             <h2 id="work-title">프로젝트</h2>
+            <div className="project-filter">
+              <div className="filter-tags" role="group" aria-label="태그로 보기">
+                <button type="button" aria-pressed={filter.tag === null} onClick={() => setFilter(filter.clearTag())}>전체</button>
+                {projectList.getTags().map(tag => (
+                  <button type="button" key={tag} aria-pressed={filter.tag === tag} onClick={() => setFilter(filter.selectTag(tag))}>{tag}</button>
+                ))}
+              </div>
+              <label>
+                정렬
+                <select value={filter.order} onChange={event => setFilter(filter.changeOrder(event.target.value))}>
+                  <option value="default">기본순</option>
+                  <option value="newest">최신순</option>
+                  <option value="oldest">오래된순</option>
+                </select>
+              </label>
+            </div>
+            <p className="filter-count" aria-live="polite">{projectList.size()}개 중 {shownProjects.length}개</p>
           </div>
+          {shownProjects.length === 0 && (
+            <p className="empty-message">
+              조건에 맞는 프로젝트가 없습니다.
+              <button type="button" onClick={() => setFilter(filter.reset())}>전체 보기</button>
+            </p>
+          )}
           <div className="project-list">
-            {projectList.getAll().map((project) => (
+            {shownProjects.map((project) => (
               <article className="project" id={project.id} key={project.id}>
                 <div className="project-copy">
                   <p className="eyebrow">{project.label()}</p>
