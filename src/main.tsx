@@ -3,19 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from './components/ui/liquid-glass-navbar'
 import { milestones, profileLinks, projects } from './data'
 import { Project } from './model/Project'
-import { ProjectList } from './model/ProjectList'
-import { MapProject, mapCellCount } from './model/MapProject'
+import { loadProjects } from './model/loadProjects'
+import { mapCellCount } from './model/MapProject'
 import { ProjectFilter } from './model/ProjectFilter'
 import './styles.css'
 
-const projectList = new ProjectList()
-for (const info of projects) {
-  try {
-    projectList.add(info.mapRooms ? new MapProject(info, info.mapRooms) : new Project(info))
-  } catch (error) {
-    console.error(error)
-  }
-}
+const projectList = loadProjects(projects)
 
 const sections = [
   ['intro', '프로필'],

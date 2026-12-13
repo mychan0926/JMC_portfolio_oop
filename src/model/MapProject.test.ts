@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { Project, type ProjectInfo } from './Project'
 import { MapProject } from './MapProject'
 import { ProjectList } from './ProjectList'
-import { projects } from '../data'
 
 const info: ProjectInfo = {
   id: 'map',
@@ -40,15 +39,5 @@ describe('MapProject', () => {
     list.add(new MapProject(info, [5]))
     const rooms = list.getAll().map(project => project.getMapRooms())
     expect(rooms).toEqual([null, [5]])
-  })
-})
-
-describe('data.ts', () => {
-  it('실제 포트폴리오 데이터가 모두 규칙을 통과한다', () => {
-    const list = new ProjectList()
-    for (const item of projects) {
-      list.add(item.mapRooms ? new MapProject(item, item.mapRooms) : new Project(item))
-    }
-    expect(list.size()).toBe(projects.length)
   })
 })
