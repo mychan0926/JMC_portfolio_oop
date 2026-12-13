@@ -19,6 +19,7 @@ export const projects: ProjectInfo[] = [
     description: '시드 기반 맵 생성과 저장 기능을 실험한 2D 게임.',
     tags: ['맵 생성', '시드 시스템', '저장'],
     videos: [{ label: '맵 생성 데모', id: 'XqVjtWEf6fI' }, { label: '데모 2', id: 'AI7QxedrC34' }, { label: '데모 3', id: '_LQ8qrrYA_8' }, { label: '데모 4', id: '32U4kwS4WLM' }],
+    mapRooms: [7, 8, 15, 16, 17, 22, 23, 24, 30, 31, 37],
   },
   {
     id: 'fps',

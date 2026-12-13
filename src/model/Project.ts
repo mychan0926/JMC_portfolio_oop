@@ -11,6 +11,7 @@ export type ProjectInfo = {
   description: string
   tags: string[]
   videos: Video[]
+  mapRooms?: number[]
 }
 
 export class Project {
@@ -55,5 +56,9 @@ export class Project {
 
   label() {
     return this.year + ' · ' + this.genre
+  }
+
+  getMapRooms(): number[] | null {
+    return null
   }
 }

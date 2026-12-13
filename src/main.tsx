@@ -4,19 +4,18 @@ import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from './components/ui/l
 import { milestones, profileLinks, projects } from './data'
 import { Project } from './model/Project'
 import { ProjectList } from './model/ProjectList'
+import { MapProject, mapCellCount } from './model/MapProject'
 import { ProjectFilter } from './model/ProjectFilter'
 import './styles.css'
 
 const projectList = new ProjectList()
 for (const info of projects) {
   try {
-    projectList.add(new Project(info))
+    projectList.add(info.mapRooms ? new MapProject(info, info.mapRooms) : new Project(info))
   } catch (error) {
     console.error(error)
   }
 }
-
-const mapRooms = new Set([7, 8, 15, 16, 17, 22, 23, 24, 30, 31, 37])
 
 const sections = [
   ['intro', '프로필'],
@@ -31,6 +30,25 @@ const navItems: LiquidNavItem[] = sections.map(([id, label], index) => ({
   icon: [NimbusIcons.home, NimbusIcons.user, NimbusIcons.globe, NimbusIcons.plane][index],
   fx: ['glow', 'wave', 'spin', 'pop'][index] as LiquidNavItem['fx'],
 }))
+
+function ProjectMap({ project }: { project: Project }) {
+  const rooms = project.getMapRooms()
+  if (rooms === null) return null
+
+  return (
+    <figure className="map-study">
+      <div className="map-grid" aria-hidden="true">
+        {Array.from({ length: mapCellCount }, (_, cell) => (
+          <span key={cell} data-room={rooms.includes(cell) ? '' : undefined} />
+        ))}
+      </div>
+      <figcaption>
+        <strong>시드 기반 맵 생성</strong>
+        <small>방 배치를 단순화한 개념도</small>
+      </figcaption>
+    </figure>
+  )
+}
 
 function App() {
   const [active, setActive] = useState<string>('intro')
@@ -143,19 +161,7 @@ function App() {
                   <ul className="tags" aria-label="주요 학습 내용">
                     {project.getTags().map((tech) => <li key={tech}>{tech}</li>)}
                   </ul>
-                  {project.id === 'roguelike' && (
-                    <figure className="map-study">
-                      <div className="map-grid" aria-hidden="true">
-                        {Array.from({ length: 42 }, (_, cell) => (
-                          <span key={cell} data-room={mapRooms.has(cell) ? '' : undefined} />
-                        ))}
-                      </div>
-                      <figcaption>
-                        <strong>시드 기반 맵 생성</strong>
-                        <small>방 배치를 단순화한 개념도</small>
-                      </figcaption>
-                    </figure>
-                  )}
+                  <ProjectMap project={project} />
                 </div>
                   <div className="video-block" id={project.id + '-demo'}>
                     <div className="video-frame">
