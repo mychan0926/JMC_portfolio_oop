@@ -35,6 +35,18 @@ describe('Project', () => {
     expect(() => new Project(makeInfo({ year: 2025.5 }))).toThrow('연도')
   })
 
+  it('장르가 비어 있으면 거부한다', () => {
+    expect(() => new Project(makeInfo({ genre: '' }))).toThrow('장르')
+  })
+
+  it('비어 있는 태그가 있으면 거부한다', () => {
+    expect(() => new Project(makeInfo({ tags: ['Unity', ' '] }))).toThrow('태그')
+  })
+
+  it('영상 id가 비어 있으면 거부한다', () => {
+    expect(() => new Project(makeInfo({ videos: [{ label: '영상', id: '' }] }))).toThrow('영상 id')
+  })
+
   it('같은 태그는 한 번만 저장한다', () => {
     const project = new Project(makeInfo({ tags: ['Unity', '3D', 'Unity'] }))
     expect(project.getTags()).toEqual(['Unity', '3D'])
