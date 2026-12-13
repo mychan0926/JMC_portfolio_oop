@@ -2,6 +2,8 @@
 
 1차 과제 포트폴리오 페이지의 프로젝트 부분을 객체지향 방식으로 개선했습니다.
 
+개선한 페이지: https://mychan0926.github.io/JMC_portfolio_oop/
+
 이전 포트폴리오 저장소: https://github.com/mychan0926/JMC_introduction_webpage
 
 이전 포트폴리오 페이지: https://mychan0926.github.io/JMC_introduction_webpage/
