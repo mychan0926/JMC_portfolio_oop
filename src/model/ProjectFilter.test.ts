@@ -24,7 +24,6 @@ function ids(projects: Project[]) {
 describe('ProjectFilter', () => {
   it('처음에는 원래 목록을 그대로 보여준다', () => {
     const filter = new ProjectFilter()
-    expect(filter.isDefault()).toBe(true)
     expect(ids(filter.apply(makeList()))).toEqual(['a', 'b', 'c', 'd'])
   })
 
@@ -80,6 +79,7 @@ describe('ProjectFilter', () => {
 
   it('reset은 태그와 정렬을 모두 처음으로 돌린다', () => {
     const filter = new ProjectFilter().selectTag('3D').changeOrder('oldest').reset()
-    expect(filter.isDefault()).toBe(true)
+    expect(filter.tag).toBeNull()
+    expect(filter.order).toBe('default')
   })
 })

@@ -30,10 +30,6 @@ export class ProjectFilter {
     return new ProjectFilter()
   }
 
-  isDefault() {
-    return this.tag === null && this.order === 'default'
-  }
-
   apply(list: ProjectList) {
     let result = list.getAll()
     if (this.tag !== null) {
